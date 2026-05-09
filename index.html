@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Pendaftaran Mahasiswa Baru | UTS Pemrograman Web II</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #eef2f7;
+            margin: 0;
+            padding: 24px 20px;
+        }
+
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            padding: 20px 28px 32px 28px;
+        }
+
+        .univ-header {
+            border-bottom: 3px solid #0a4b7a;
+            padding-bottom: 12px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: baseline;
+        }
+
+        .univ-title h2 {
+            margin: 0;
+            color: #0a2e4a;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .univ-title p {
+            margin: 4px 0 0;
+            font-size: 0.85rem;
+            color: #2c5a7a;
+        }
+
+        .uts-badge {
+            text-align: right;
+            background: #f8f2e7;
+            padding: 6px 16px;
+            border-radius: 40px;
+        }
+
+        .uts-badge span {
+            font-weight: bold;
+            color: #b45309;
+        }
+
+        .form-table-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            margin-top: 10px;
+        }
+
+        .form-panel {
+            flex: 1.2;
+            min-width: 320px;
+            background: #fcfaf7;
+            border-radius: 28px;
+            padding: 20px 24px;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e4e9f0;
+        }
+
+        .table-panel {
+            flex: 2.5;
+            min-width: 500px;
+            overflow-x: auto;
+        }
+
+        h3 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #1e4663;
+            border-left: 5px solid #f59e0b;
+            padding-left: 14px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px 20px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-field label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #1f3b4c;
+        }
+
+        .form-field input, .form-field select {
+            padding: 10px 12px;
+            border: 1px solid #ccd7e6;
+            border-radius: 18px;
+            font-size: 0.9rem;
+            background: white;
+            transition: 0.2s;
+        }
+
+        .form-field input:focus, .form-field select:focus {
+            border-color: #f59e0b;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+        }
+
+        .nilai-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .nilai-item {
+            flex: 1;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            margin-top: 28px;
+            justify-content: flex-end;
+        }
+
+        button {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: #0f5c8f;
+            color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary:hover {
+            background: #0a466b;
+            transform: scale(0.97);
+        }
+
+        .btn-reset {
+            background: #e2e8f0;
+            color: #2d3e50;
+        }
+
+        .btn-reset:hover {
+            background: #cbd5e1;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .data-table th {
+            background: #1e4663;
+            color: white;
+            padding: 10px 6px;
+            border: 1px solid #2c5a7c;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .data-table td {
+            border: 1px solid #cfdfed;
+            padding: 8px 5px;
+            text-align: center;
+            background-color: #ffffff;
+            vertical-align: middle;
+        }
+
+        .data-table tr:nth-child(even) td {
+            background-color: #f9fbfd;
+        }
+
+        .btn-delete {
+            background-color: #e3342f;
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-delete:hover {
+            background-color: #cc1f1a;
+            transform: scale(0.95);
+        }
+
+        .stat-bar {
+            margin-top: 28px;
+            background: #f1f5f9;
+            border-radius: 24px;
+            padding: 16px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+            font-weight: 500;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 6px 18px;
+            border-radius: 60px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .clear-card {
+            cursor: pointer;
+            background-color: #ffe6e3;
+            transition: 0.2s;
+        }
+        .clear-card:hover {
+            background-color: #ffcec7;
+            transform: translateY(-1px);
+        }
+
+        .keterangan-lulus {
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 30px;
+            display: inline-block;
+            font-size: 0.75rem;
+        }
+
+        .lulus { background: #c8f0e1; color: #0b5e42; }
+        .cadangan { background: #fff3cf; color: #b16e0a; }
+        .tidak-lulus { background: #ffe0db; color: #b33c1f; }
+
+        .info-small {
+            display: block; 
+            margin-top: 14px; 
+            background: #fff2e0; 
+            padding: 8px 12px; 
+            border-radius: 20px; 
+            font-size: 0.7rem;
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="univ-header">
+        <div class="univ-title">
+            <h2>UNIVERSITAS PAMULANG</h2>
+            <p>Fakultas Ilmu Komputer | Teknik Informatika S-1</p>
+            <p style="font-size:0.75rem">Jl. Surya Kencana No. 1, Pamulang Barat – Tangerang Selatan, Banten</p>
+        </div>
+        <div class="uts-badge">
+            <span>UTS Genap 2025/2026</span><br>
+            Pemrograman Web II | Praktik
+        </div>
+    </div>
+
+    <div class="form-table-row">
+        <!-- FORM PENDAFTARAN -->
+        <div class="form-panel">
+            <h3>📋 INPUT PENDAFTARAN MAHASISWA BARU</h3>
+            <form id="registrationForm" onsubmit="return false;">
+                <div class="form-grid">
+                    <div class="form-field full-width">
+                        <label>JUMLAH INPUT DATA (Otomatis)</label>
+                        <input type="text" id="jumlahDataDisplay" readonly value="0" style="background:#eef2f5; font-weight:bold;">
+                    </div>
+
+                    <div class="form-field">
+                        <label>KODE PENDAFTARAN <span style="color:#c2410c;">*</span></label>
+                        <input type="text" id="kodePendaftaran" placeholder="Contoh: A2-101-9" maxlength="30">
+                        <small style="font-size:0.65rem;">Format: 2 awal (A/B/V + gelombang) + "-" + No Urut + "-" + Bulan</small>
+                    </div>
+
+                    <div class="form-field">
+                        <label>NAMA PENDAFTAR</label>
+                        <input type="text" id="namaPendaftar" placeholder="Nama Lengkap">
+                    </div>
+
+                    <div class="form-field">
+                        <label>JENIS KELAMIN</label>
+                        <select id="jk">
+                            <option value="L">Laki-laki</option>
+                            <option value="P">Perempuan</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label>TEL.</label>
+                        <input type="text" id="tel" placeholder="No. HP / Telepon">
+                    </div>
+
+                    <div class="form-field">
+                        <label>ASAL SEKOLAH</label>
+                        <input type="text" id="asalSekolah" placeholder="Nama SMA/SMK/MA">
+                    </div>
+
+                    <div class="form-field">
+                        <label>PEKERJAAN ORTU</label>
+                        <input type="text" id="pekerjaanOrtu" placeholder="Pekerjaan Orang Tua">
+                    </div>
+
+                    <div class="form-field full-width">
+                        <label>📚 NILAI TES (0-100)</label>
+                        <div class="nilai-group">
+                            <div class="nilai-item"><strong>MATEMATIKA</strong><input type="number" id="mat" step="1" value="0" min="0" max="100"></div>
+                            <div class="nilai-item"><strong>BHS. INGGRIS</strong><input type="number" id="ingg" step="1" value="0" min="0" max="100"></div>
+                            <div class="nilai-item"><strong>P. UMUM</strong><input type="number" id="umum" step="1" value="0" min="0" max="100"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn-primary" id="simpanBtn">➕ SIMPAN DATA</button>
+                    <button type="button" class="btn-reset" id="resetFormBtn">🗑️ RESET FORM</button>
+                </div>
+            </form>
+            <div class="info-small">
+                🔍 <strong>Aturan Kode:</strong> 2 karakter awal (A=Gedung A, B=Gedung B, V=Viktor) + karakter terakhir = bulan tes.<br>
+                Contoh: A2-101-9 → Gedung A Gelombang 2, bulan 9. Rata-rata = (MAT+INGG+UMUM)/3.
+            </div>
+        </div>
+
+        <!-- TABEL DATA dengan tombol hapus per baris -->
+        <div class="table-panel">
+            <h3>📊 TABEL PENDAFTAR & KELULUSAN</h3>
+            <div style="overflow-x: auto;">
+                <table class="data-table" id="dataTable">
+                    <thead>
+                        <tr>
+                            <th>Kode Pendaftar</th><th>Nama Pendaftar</th><th>JK</th><th>Telp</th><th>Asal Sekolah</th>
+                            <th>Pak. Ortu</th><th>Tempat Tes</th><th>Bln. tes</th><th>MAT</th><th>INGG</th>
+                            <th>UMUM</th><th>N. RATA</th><th>KETERANGAN</th><th style="width:60px">HAPUS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <tr><td colspan="14" style="text-align:center;">Belum ada data pendaftar</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <!-- Statistik -->
+            <div class="stat-bar" id="statArea">
+                <div class="stat-card">📌 Jumlah Pendaftar: <strong id="jmlPendaftar">0</strong></div>
+                <div class="stat-card">✅ Lulus: <strong id="jmlLulus">0</strong></div>
+                <div class="stat-card">⚠️ Cadangan: <strong id="jmlCadangan">0</strong></div>
+                <div class="stat-card">❌ Tidak Lulus: <strong id="jmlTidakLulus">0</strong></div>
+                <div class="stat-card clear-card" id="clearAllBtn">🗑️ Hapus Semua</div>
+            </div>
+            <small style="font-size:0.7rem; margin-top: 8px; display:block;">* Rata-rata = (MAT+INGG+UMUM)/3. Lulus ≥70, Cadangan 60-70, Tidak Lulus <60. Klik tombol Hapus pada baris untuk menghapus satu data.</small>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Data utama registrants (tanpa database)
+    let registrants = [];
+
+    // Helper: ekstrak Tempat Tes & Bulan Tes dari kode pendaftaran
+    function extractTempatTesAndBulan(kode) {
+        if (!kode || kode.trim() === "") return { tempatTes: "-", bulanTes: "-" };
+        let trimmed = kode.trim();
+        let duaAwal = trimmed.substring(0,2);
+        let gelombangHuruf = duaAwal.charAt(0); // A/B/V
+        let gelombangAngka = duaAwal.length > 1 ? duaAwal.charAt(1) : "";
+        let tempatTesDisplay = "";
+        if (gelombangHuruf === 'A') tempatTesDisplay = "Gedung A";
+        else if (gelombangHuruf === 'B') tempatTesDisplay = "Gedung B";
+        else if (gelombangHuruf === 'V') tempatTesDisplay = "Viktor";
+        else tempatTesDisplay = duaAwal;
+        
+        if (gelombangAngka && !isNaN(gelombangAngka)) {
+            tempatTesDisplay += ` Gel.${gelombangAngka}`;
+        }
+        // bulan tes: ambil digit terakhir dari string (karakter akhir angka)
+        let bulanMatch = trimmed.match(/\d+$/);
+        let bulanTes = bulanMatch ? bulanMatch[0].slice(-1) : "?";
+        return { tempatTes: tempatTesDisplay, bulanTes: bulanTes };
+    }
+
+    // hitung keterangan berdasarkan rata2
+    function getKeterangan(rata) {
+        if (rata >= 70) return "Lulus";
+        if (rata >= 60 && rata < 70) return "Cadangan";
+        return "Tidak Lulus";
+    }
+
+    // render badge keterangan
+    function renderKeteranganBadge(keterangan) {
+        let cls = "";
+        if (keterangan === "Lulus") cls = "lulus";
+        else if (keterangan === "Cadangan") cls = "cadangan";
+        else cls = "tidak-lulus";
+        return `<span class="keterangan-lulus ${cls}">${keterangan}</span>`;
+    }
+
+    // fungsi hapus satu data berdasarkan id unik
+    function deleteRegistrantById(id) {
+        const index = registrants.findIndex(r => r.id === id);
+        if (index !== -1) {
+            const deleted = registrants[index];
+            if (confirm(`Hapus data pendaftar "${deleted.nama}" (${deleted.kode}) ?`)) {
+                registrants.splice(index, 1);
+                refreshTableAndStats();
+            }
+        }
+    }
+
+    // hapus semua data
+    function clearAllData() {
+        if (registrants.length === 0) return;
+        if (confirm("⚠️ PERINGATAN: Hapus SEMUA data pendaftaran? Tindakan permanen!")) {
+            registrants = [];
+            refreshTableAndStats();
+            resetFormFields();
+        }
+    }
+
+    // refresh tabel dan statistik + tombol hapus per baris
+    function refreshTableAndStats() {
+        const tbody = document.getElementById("tableBody");
+        if (!tbody) return;
+
+        if (registrants.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="14" style="text-align:center;">Belum ada data pendaftar</td></tr>';
+            document.getElementById("jmlPendaftar").innerText = "0";
+            document.getElementById("jmlLulus").innerText = "0";
+            document.getElementById("jmlCadangan").innerText = "0";
+            document.getElementById("jmlTidakLulus").innerText = "0";
+            document.getElementById("jumlahDataDisplay").value = "0";
+            return;
+        }
+
+        let lulusCount = 0, cadanganCount = 0, tidakCount = 0;
+        let htmlRows = "";
+
+        for (let i = 0; i < registrants.length; i++) {
+            const r = registrants[i];
+            const { tempatTes, bulanTes } = extractTempatTesAndBulan(r.kode);
+            const keterangan = r.keterangan;
+            
+            if (keterangan === "Lulus") lulusCount++;
+            else if (keterangan === "Cadangan") cadanganCount++;
+            else tidakCount++;
+
+            // escaping untuk keamanan
+            const safeKode = escapeHtml(r.kode);
+            const safeNama = escapeHtml(r.nama);
+            const safeTelp = escapeHtml(r.telp);
+            const safeAsal = escapeHtml(r.asalSekolah);
+            const safePekerjaan = escapeHtml(r.pekerjaanOrtu);
+            const safeTempat = escapeHtml(tempatTes);
+            const safeBulan = escapeHtml(bulanTes);
+
+            htmlRows += `<tr data-id="${r.id}">
+                <td>${safeKode}</td>
+                <td>${safeNama}</td>
+                <td>${r.jk === 'L' ? 'Laki-laki' : 'Perempuan'}</td>
+                <td>${safeTelp}</td>
+                <td>${safeAsal}</td>
+                <td>${safePekerjaan}</td>
+                <td>${safeTempat}</td>
+                <td>${safeBulan}</td>
+                <td>${r.mat}</td>
+                <td>${r.ingg}</td>
+                <td>${r.umum}</td>
+                <td>${r.rata.toFixed(2)}</td>
+                <td>${renderKeteranganBadge(keterangan)}</td>
+                <td><button class="btn-delete" data-id="${r.id}">Hapus</button></td>
+            </tr>`;
+        }
+
+        tbody.innerHTML = htmlRows;
+        document.getElementById("jmlPendaftar").innerText = registrants.length;
+        document.getElementById("jmlLulus").innerText = lulusCount;
+        document.getElementById("jmlCadangan").innerText = cadanganCount;
+        document.getElementById("jmlTidakLulus").innerText = tidakCount;
+        document.getElementById("jumlahDataDisplay").value = registrants.length;
+
+        // Attach event listener ke semua tombol hapus yang baru dirender
+        const deleteButtons = document.querySelectorAll('.btn-delete');
+        deleteButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const idStr = btn.getAttribute('data-id');
+                if (idStr) {
+                    deleteRegistrantById(Number(idStr));
+                }
+            });
+        });
+    }
+
+    function escapeHtml(str) {
+        if (!str) return "";
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    // Fungsi simpan data baru
+    function addRegistration() {
+        let kode = document.getElementById("kodePendaftaran").value.trim();
+        let nama = document.getElementById("namaPendaftar").value.trim();
+        let jk = document.getElementById("jk").value;
+        let telp = document.getElementById("tel").value.trim();
+        let asalSekolah = document.getElementById("asalSekolah").value.trim();
+        let pekerjaanOrtu = document.getElementById("pekerjaanOrtu").value.trim();
+        let mat = parseFloat(document.getElementById("mat").value);
+        let ingg = parseFloat(document.getElementById("ingg").value);
+        let umum = parseFloat(document.getElementById("umum").value);
+
+        // validasi
+        if (kode === "") {
+            alert("Kode Pendaftaran tidak boleh kosong! Contoh: A2-101-9");
+            return;
+        }
+        if (nama === "") {
+            alert("Nama Pendaftar harus diisi!");
+            return;
+        }
+        if (isNaN(mat) || isNaN(ingg) || isNaN(umum)) {
+            alert("Nilai Matematika, Inggris, dan Umum harus berupa angka!");
+            return;
+        }
+        if (mat < 0 || mat > 100 || ingg < 0 || ingg > 100 || umum < 0 || umum > 100) {
+            alert("Nilai tes harus antara 0 - 100");
+            return;
+        }
+
+        // Cek duplikat kode pendaftaran (optional tapi menjaga konsistensi)
+        const duplicate = registrants.some(item => item.kode === kode);
+        if (duplicate) {
+            alert(`Kode pendaftaran "${kode}" sudah terdaftar! Gunakan kode unik.`);
+            return;
+        }
+
+        // aturan awal kode (hanya peringatan)
+        let firstChar = kode.charAt(0).toUpperCase();
+        if (firstChar !== 'A' && firstChar !== 'B' && firstChar !== 'V') {
+            if (!confirm(`Peringatan: Kode idealnya diawali A, B, atau V (identifikasi gedung). Tetap simpan?`)) {
+                return;
+            }
+        }
+
+        let rata = (mat + ingg + umum) / 3;
+        let keterangan = getKeterangan(rata);
+
+        const newReg = {
+            id: Date.now() + Math.random() * 1000, // unique id
+            kode: kode,
+            nama: nama,
+            jk: jk,
+            telp: telp || "-",
+            asalSekolah: asalSekolah || "-",
+            pekerjaanOrtu: pekerjaanOrtu || "-",
+            mat: mat,
+            ingg: ingg,
+            umum: umum,
+            rata: rata,
+            keterangan: keterangan
+        };
+
+        registrants.push(newReg);
+        refreshTableAndStats();
+        resetFormFields();
+        document.getElementById("kodePendaftaran").focus();
+    }
+
+    function resetFormFields() {
+        document.getElementById("kodePendaftaran").value = "";
+        document.getElementById("namaPendaftar").value = "";
+        document.getElementById("jk").value = "L";
+        document.getElementById("tel").value = "";
+        document.getElementById("asalSekolah").value = "";
+        document.getElementById("pekerjaanOrtu").value = "";
+        document.getElementById("mat").value = "0";
+        document.getElementById("ingg").value = "0";
+        document.getElementById("umum").value = "0";
+    }
+
+    // Inisialisasi event dan data contoh (demo)
+    document.addEventListener("DOMContentLoaded", function() {
+        const simpanBtn = document.getElementById("simpanBtn");
+        const resetBtn = document.getElementById("resetFormBtn");
+        const clearAllBtn = document.getElementById("clearAllBtn");
+        
+        simpanBtn.addEventListener("click", addRegistration);
+        resetBtn.addEventListener("click", resetFormFields);
+        if (clearAllBtn) clearAllBtn.addEventListener("click", clearAllData);
+
+        // Data awal demonstrasi sesuai standar soal
+        if (registrants.length === 0) {
+            registrants.push({
+                id: 1001,
+                kode: "A2-101-9",
+                nama: "Ahmad Fauzan",
+                jk: "L",
+                telp: "08123456789",
+                asalSekolah: "SMA Negeri 1 Pamulang",
+                pekerjaanOrtu: "Wiraswasta",
+                mat: 85, ingg: 78, umum: 82,
+                rata: (85+78+82)/3,
+                keterangan: getKeterangan((85+78+82)/3)
+            });
+            registrants.push({
+                id: 1002,
+                kode: "B1-205-5",
+                nama: "Citra Kirana",
+                jk: "P",
+                telp: "082212345678",
+                asalSekolah: "SMK Telkom",
+                pekerjaanOrtu: "PNS",
+                mat: 65, ingg: 62, umum: 58,
+                rata: (65+62+58)/3,
+                keterangan: getKeterangan((65+62+58)/3)
+            });
+            registrants.push({
+                id: 1003,
+                kode: "V3-307-3",
+                nama: "Budi Santoso",
+                jk: "L",
+                telp: "085678901234",
+                asalSekolah: "MAN 2 Jakarta",
+                pekerjaanOrtu: "Petani",
+                mat: 45, ingg: 50, umum: 48,
+                rata: (45+50+48)/3,
+                keterangan: getKeterangan((45+50+48)/3)
+            });
+            registrants.push({
+                id: 1004,
+                kode: "A1-089-2",
+                nama: "Dewi Sartika",
+                jk: "P",
+                telp: "087812341234",
+                asalSekolah: "SMA 8 Tangerang",
+                pekerjaanOrtu: "Guru",
+                mat: 68, ingg: 70, umum: 66,
+                rata: (68+70+66)/3,
+                keterangan: getKeterangan((68+70+66)/3)
+            });
+            refreshTableAndStats();
+        } else {
+            refreshTableAndStats();
+        }
+    });
+</script>
+</body>
+</html>
